@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>是闰年吗？</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "微软雅黑", "幼圆", sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #f7faff;
+            font-size: 24px;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .year-wrap {
+            width: 260px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        .year-wrap button {
+            width: 55px;
+            height: 36px;
+            font-size: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #bde0fe;
+            color: #0369a1;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .year-wrap button:hover {
+            background: #7dd3fc;
+            transform: scale(1.03);
+        }
+        .wrap {
+            width: 560px;
+            background: #ffffff;
+            padding: 35px 30px;
+            border: 4px solid #bde0fe;
+            border-radius: 28px;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M8,5 Q15,0 20,8 Q25,15 18,20 Q10,25 8,15 Z' fill='%23a8e6cf' opacity='0.7'/%3E%3Ccircle cx='12' cy='10' r='4' fill='%23ffd6e0' opacity='0.8'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M32,5 Q25,0 20,8 Q15,15 22,20 Q30,25 32,15 Z' fill='%23a8e6cf' opacity='0.7'/%3E%3Ccircle cx='28' cy='10' r='4' fill='%23ffd6e0' opacity='0.8'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M8,35 Q15,40 20,32 Q25,25 18,20 Q10,15 8,25 Z' fill='%23a8e6cf' opacity='0.7'/%3E%3Ccircle cx='12' cy='30' r='4' fill='%23ffd6e0' opacity='0.8'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M32,35 Q25,40 20,32 Q15,25 22,20 Q30,15 32,25 Z' fill='%23a8e6cf' opacity='0.7'/%3E%3Ccircle cx='28' cy='30' r='4' fill='%23ffd6e0' opacity='0.8'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left top, right top, left bottom, right bottom;
+            box-shadow: 0 6px 18px rgba(147, 197, 253, 0.25);
+        }
+        .title {
+            text-align: center;
+            font-size: 36px;
+            color: #f472b6;
+            margin-bottom: 35px;
+            font-weight: bold;
+        }
+        .row {
+            margin: 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .box-year {
+            width: 105px;
+            height: 44px;
+            border: 3px solid #7dd3fc;
+            border-radius: 12px;
+            background-color: #e0f7fa;
+            color: #0369a1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .box-div4 {
+            width: 105px;
+            height: 44px;
+            border: 3px solid #fda4af;
+            border-radius: 12px;
+            background-color: #fff1f2;
+            color: #e11d48;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .box-feb {
+            width: 105px;
+            height: 44px;
+            border: 3px solid #c4b5fd;
+            border-radius: 12px;
+            background-color: #f5f0ff;
+            color: #7c3aed;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .box-leap {
+            width: 105px;
+            height: 44px;
+            border: 3px solid #86efac;
+            border-radius: 12px;
+            background-color: #f0fdf4;
+            color: #16a34a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #yearInput {
+            width: 105px;
+            height: 44px;
+            border: 3px solid #60a5fa;
+            border-radius: 12px;
+            font-size: 20px;
+            text-align: center;
+            background-color: #f0f9ff;
+        }
+        button.confirm {
+            font-size: 20px;
+            padding: 7px 18px;
+            border: none;
+            border-radius: 12px;
+            background: #60a5fa;
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .text {
+            color: #4b5563;
+        }
+    </style>
+</head>
+<body>
+    <div class="year-wrap">
+        <button onclick="selectYear(2013)">2013</button>
+        <button onclick="selectYear(2014)">2014</button>
+        <button onclick="selectYear(2015)">2015</button>
+        <button onclick="selectYear(2016)">2016</button>
+        <button onclick="selectYear(2017)">2017</button>
+        <button onclick="selectYear(2018)">2018</button>
+        <button onclick="selectYear(2019)">2019</button>
+        <button onclick="selectYear(2020)">2020</button>
+        <button onclick="selectYear(2021)">2021</button>
+        <button onclick="selectYear(2022)">2022</button>
+        <button onclick="selectYear(2023)">2023</button>
+        <button onclick="selectYear(2024)">2024</button>
+    </div>
+    <div class="wrap">
+        <div class="title">是闰年吗？</div>
+        <div class="row">
+            <span class="text">请输入年份：</span>
+            <input type="number" id="yearInput" placeholder="年份">
+            <button class="confirm" onclick="checkLeap()">确定</button>
+        </div>
+        <div class="row">
+            <div class="box-year" id="yearBox"></div>
+            <span class="text">÷ 4 =</span>
+            <div class="box-div4Box" id="div4Box"></div>
+        </div>
+        <div class="row">
+            <span class="text">二月天数：</span>
+            <div class="box-feb" id="febBox"></div>
+            <span class="text">天</span>
+        </div>
+        <div class="row">
+            <span class="text">该年份</span>
+            <div class="box-leap" id="leapBox"></div>
+            <span class="text">闰年</span>
+        </div>
+    </div>
+    <script>
+        function selectYear(y){
+            document.getElementById("yearInput").value = y;
+            checkLeap();
+        }
+        function checkLeap() {
+            const year = parseInt(document.getElementById('yearInput').value);
+            if (isNaN(year) || year <= 0) return;
+            document.getElementById('yearBox').innerText = year;
+            const div4Result = year / 4;
+            document.getElementById('div4Box').innerText = div4Result;
+            let febDays = 28;
+            let leapMsg = "不是";
+            if ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) {
+                febDays = 29;
+                leapMsg = "是";
+            }
+            document.getElementById('febBox').innerText = febDays;
+            document.getElementById('leapBox').innerText = leapMsg;
+        }
+    </script>
+</body>
+</html>
